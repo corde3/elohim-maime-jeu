@@ -35,3 +35,8 @@ Le jeu tient dans un seul fichier, sans installation. La voix est celle de l'app
 ## Pour les parents
 
 Jouez ensemble : 10 minutes par jour suffisent. Pour les 3–4 ans, montrez et nommez ; pour les 5–6 ans, laissez l'enfant lire les mots et les syllabes.
+
+## Crédits des images
+
+- Illustrations des histoires (dossier `img/histoires`) : © Sweet Publishing / FreeBibleimages.org, licence [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr). Les images ont été redimensionnées. Ces images restent sous la même licence CC BY-SA 3.0.
+- Grands coloriages (dossier `img/coloriages`) : CommonToAll.com / FreeBibleimages.org, domaine public (CC0). Les images ont été converties en noir et blanc.

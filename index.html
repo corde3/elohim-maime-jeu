@@ -325,7 +325,7 @@ h2.pick { font: 700 1.5rem var(--f-display); margin: 22px 0 12px; }
 .starrow span.on { border: 3px solid var(--sun); background: #FFF3C7; }
 
 /* Histoires de la Bible */
-.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; margin-top: 8px; }
+.shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(140px, 42vw), 1fr)); gap: 12px; margin-top: 8px; }
 .book {
   position: relative; border: 3px solid var(--c); background: var(--card); border-radius: 22px; padding: 16px 12px 14px;
   display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; color: var(--ink);
@@ -345,6 +345,16 @@ h2.pick { font: 700 1.5rem var(--f-display); margin: 22px 0 12px; }
 .scene .srow:nth-child(2) { animation-delay: -1s; }
 .scene .srow:nth-child(3) { animation-delay: -2s; }
 .scene { box-shadow: 0 6px 0 var(--ink); }
+#story .scene { aspect-ratio: 4 / 3; min-height: 0; width: 100%; max-width: 680px; margin-inline: auto; }
+.scene.photo { padding: 0; background: #F3EBDD; }
+.scene.photo img { width: 100%; height: 100%; object-fit: cover; display: block; animation: kb 14s ease-out both; }
+@keyframes kb { from { transform: scale(1.08); } to { transform: scale(1); } }
+.credit { font-size: .75rem; color: var(--muted); margin: 8px 0 0; }
+.book .cover { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; border: 2px solid var(--ink); background: #F3EBDD; }
+.book .line { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 14px; background: #fff; }
+.shelf-h { font: 700 1.25rem/1.2 var(--f-display); margin: 26px 2px 10px; }
+.canvas canvas { display: block; width: 100%; height: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; cursor: pointer; border-radius: 16px; }
+.canvas.wide { max-width: 760px; }
 .bg-sky { background: radial-gradient(circle at 90% 16%, #FFE27A 0 30px, rgba(255,226,122,.4) 31px 46px, transparent 47px), radial-gradient(120% 40% at 30% 112%, #A8DC93 60%, transparent 61%), linear-gradient(#8FD0F7, #E6F4FF); }
 .bg-grass { background: radial-gradient(120% 55% at 25% 112%, #7CC576 60%, transparent 61%), radial-gradient(90% 50% at 95% 112%, #A8DC93 60%, transparent 61%), linear-gradient(#A9D8FF, #E6F4FF); }
 .bg-night {
@@ -745,7 +755,7 @@ h2.pick { font: 700 1.5rem var(--f-display); margin: 22px 0 12px; }
     ['🧒', 'David', '🪨', 'la petite pierre', 'David et sa petite pierre !'],
     ['🧑‍🌾', 'Le berger', '🐑', 'la brebis', 'Le bon berger et sa brebis !'],
     ['🙏', 'Daniel', '🦁', 'les lions', 'Daniel et les lions !'],
-    ['👶', 'Jésus', '⭐', "l'étoile", "Bébé Jésus et l'étoile de Bethléem !"]
+    ['🐂', "L'étable", '⭐', "l'étoile", "L'étable et l'étoile de Bethléem !"]
   ];
   const TRUE_FALSE = [
     ['🐋', 'Jonas a été avalé par un grand poisson.', 1, 'Oui, un grand poisson a avalé Jonas.'],
@@ -1375,6 +1385,7 @@ h2.pick { font: 700 1.5rem var(--f-display); margin: 22px 0 12px; }
         </div>
         <p>Les voix marquées ✨ sont les plus douces et naturelles. Avec Microsoft Edge, choisissez « Denise » ou « Vivienne » ; avec Chrome, « Google français ».</p>
         <p><b>Voix trop robotique sur téléphone Android ?</b> Ouvrez Paramètres › Système › Langue › Synthèse vocale (ou « Sortie de la synthèse vocale »), choisissez <b>Services vocaux Google</b>, puis dans ⚙️ › Installer les données vocales › Français, téléchargez une voix « haute qualité ». Sur iPhone : Réglages › Accessibilité › Contenu énoncé › Voix › Français, prenez une voix « améliorée ».</p>
+        <p><b>Crédits des images :</b> illustrations des histoires © Sweet Publishing / FreeBibleimages.org, licence <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a> (images redimensionnées). Grands coloriages : CommonToAll.com / FreeBibleimages.org, domaine public (CC0).</p>
         <p><a href="privacy.html">Politique de confidentialité</a> : aucune donnée personnelle n'est collectée.</p>
       </div>
     </section>`;
@@ -1467,107 +1478,111 @@ h2.pick { font: 700 1.5rem var(--f-display); margin: 22px 0 12px; }
   /* ---------- Histoires de la Bible ---------- */
   // Chaque page : décor (bg), lignes d'images (art), texte lu à voix haute. Puis une petite question.
   const STORIES = [
-    { id: 'creation', title: 'La Création', emoji: '🌍', ref: 'Genèse 1–2', color: '#3FA35A',
+    { id: 'creation', title: 'La Création', emoji: '🌍', ref: 'Genèse 1–2', color: '#3FA35A', cover: 'creation-4',
       pages: [
-        ['night', ['✨'], 'Au commencement, il n’y avait rien du tout. Elohîm a dit : « Que la lumière soit ! » Et la lumière fut.'],
-        ['sky', ['☀️ 🌙', '🌊 ⛰️ 🌊'], 'Elohîm a fait le ciel, la mer et la terre. Il a fait le soleil pour le jour, et la lune pour la nuit.'],
-        ['grass', ['🌻 🌳 🍎 🌷'], 'Il a fait pousser les fleurs, les arbres et les bons fruits.'],
-        ['sky', ['🐦 🦋', '🐟 🐬', '🦁 🐘 🐰'], 'Il a fait les oiseaux, les poissons, et tous les animaux.'],
+        ['night', ['✨'], 'Au commencement, il n’y avait rien du tout. Elohîm a dit : « Que la lumière soit ! » Et la lumière fut.', 'creation-1'],
+        ['sky', ['☀️ 🌙', '🌊 ⛰️ 🌊'], 'Elohîm a fait le ciel, la mer et la terre. Il a fait le soleil pour le jour, et la lune pour la nuit.', 'creation-2'],
+        ['grass', ['🌻 🌳 🍎 🌷'], 'Il a fait pousser les fleurs, les arbres et les bons fruits.', 'creation-3'],
+        ['sky', ['🐦 🦋', '🐟 🐬', '🦁 🐘 🐰'], 'Il a fait les oiseaux, les poissons, et tous les animaux.', 'creation-4'],
         ['grass', ['👨 👩', '💛'], 'Puis Elohîm a fait l’homme et la femme. Il a regardé tout ce qu’il avait fait : c’était très bon !']
       ],
       quiz: ['Qui a créé le soleil, les animaux, et toi ?', [['🙏', 'Elohîm', 1], ['🦁', 'Le lion'], ['🌳', 'L’arbre']]],
       lesson: 'Elohîm a tout créé, et il t’a créé, toi aussi !' },
     { id: 'noe', title: 'L’arche de Noé', emoji: '🚢', ref: 'Genèse 6–9', color: '#2E86C1',
       pages: [
-        ['grass', ['👴 🔨 🪵'], 'Noé aimait Elohîm. Elohîm lui a dit : « Construis un grand bateau, une arche ! »'],
-        ['grass', ['🦒 🦒', '🐘 🐘', '🐰 🐰'], 'Les animaux sont venus deux par deux. Ils sont tous entrés dans l’arche, avec la famille de Noé.'],
-        ['storm', ['🌧️ 🌧️ 🌧️', '🚢', '🌊 🌊 🌊'], 'Il a plu, plu, plu, pendant quarante jours. Mais dans l’arche, tout le monde était à l’abri.'],
-        ['sky', ['🕊️ 🌿', '🚢', '⛰️'], 'Puis la pluie s’est arrêtée. Une colombe est revenue avec une petite feuille d’olivier.'],
-        ['sky', ['🌈', '👴 🐘 🦒 🐰'], 'Elohîm a mis un bel arc-en-ciel dans le ciel. C’est sa promesse : il prend soin de nous.']
+        ['grass', ['👴 🔨 🪵'], 'Noé aimait Elohîm. Elohîm lui a dit : « Construis un grand bateau, une arche ! »', 'noe-1'],
+        ['grass', ['🦒 🦒', '🐘 🐘', '🐰 🐰'], 'Les animaux sont venus deux par deux. Ils sont tous entrés dans l’arche, avec la famille de Noé.', 'noe-2'],
+        ['storm', ['🌧️ 🌧️ 🌧️', '🚢', '🌊 🌊 🌊'], 'Il a plu, plu, plu, pendant quarante jours. Mais dans l’arche, tout le monde était à l’abri.', 'noe-3'],
+        ['sky', ['🕊️ 🌿', '🚢', '⛰️'], 'Puis la pluie s’est arrêtée. Noé a lâché une colombe. Elle est revenue avec une petite feuille d’olivier.', 'noe-4'],
+        ['sky', ['🌈', '👴 🐘 🦒 🐰'], 'Noé a dit merci à Elohîm. Et Elohîm a mis un bel arc-en-ciel dans le ciel : c’est sa promesse, il prend soin de nous.', 'noe-5']
       ],
       quiz: ['Comment les animaux sont-ils entrés dans l’arche ?', [['🦒🦒', 'Deux par deux', 1], ['🚗', 'En voiture'], ['✈️', 'En avion']]],
       lesson: 'Elohîm tient toujours ses promesses.' },
     { id: 'moise', title: 'Bébé Moïse', emoji: '🧺', ref: 'Exode 2', color: '#D68910',
       pages: [
-        ['sand', ['👩 👶'], 'Une maman avait un tout petit bébé. Le méchant roi voulait faire du mal aux bébés. Alors la maman a eu une idée.'],
-        ['river', ['🧺', '🌾 🌊 🌾'], 'Elle a mis son bébé dans un panier, et l’a posé tout doucement sur le fleuve, au milieu des roseaux.'],
-        ['river', ['👧', '🌾 🧺 🌾'], 'Sa grande sœur, Myriam, regardait de loin pour veiller sur lui.'],
-        ['river', ['👸', '🧺 👶'], 'La fille du roi a trouvé le panier. « Oh, un bébé ! » Elle l’a aimé tout de suite, et l’a appelé Moïse.'],
-        ['sand', ['👩 👶 👧', '💛'], 'Et la vraie maman a pu s’occuper de son bébé. Elohîm protégeait le petit Moïse.']
+        ['sand', ['👩 👶'], 'Une maman avait un tout petit bébé. Le méchant roi voulait faire du mal aux bébés. Alors la maman a eu une idée.', 'moise-1'],
+        ['river', ['🧺', '🌾 🌊 🌾'], 'Elle a mis son bébé dans un panier, et l’a posé tout doucement sur le fleuve, au milieu des roseaux.', 'moise-2'],
+        ['river', ['👧', '🌾 🧺 🌾'], 'Sa grande sœur, Myriam, regardait de loin pour veiller sur lui.', 'moise-3'],
+        ['river', ['👸', '🧺 👶'], 'La fille du roi a trouvé le panier. « Oh, un bébé ! » Elle l’a aimé tout de suite, et l’a appelé Moïse.', 'moise-4'],
+        ['sand', ['👩 👶 👧', '💛'], 'Et la vraie maman a pu s’occuper de son bébé. Elohîm protégeait le petit Moïse.', 'moise-5']
       ],
       quiz: ['Où la maman a-t-elle mis le bébé Moïse ?', [['🧺', 'Dans un panier', 1], ['🚗', 'Dans une voiture'], ['🌳', 'Dans un arbre']]],
       lesson: 'Elohîm veille sur les tout-petits.' },
     { id: 'david', title: 'David et Goliath', emoji: '🪨', ref: '1 Samuel 17', color: '#AF601A',
       pages: [
-        ['grass', ['👦 🐑 🐑'], 'David était un jeune berger. Il gardait les moutons, et il chantait pour Elohîm.'],
-        ['sand', ['🛡️ 🧔 🗡️'], 'Un géant, Goliath, faisait peur à tout le monde. Il était très, très grand !'],
-        ['sand', ['👦', '🪨 🪨 🪨 🪨 🪨'], 'David a dit : « Je n’ai pas peur, Elohîm est avec moi ! » Il a pris cinq pierres bien lisses.'],
+        ['grass', ['👦 🐑 🐑'], 'David était un jeune berger. Il gardait les moutons, et il chantait pour Elohîm.', 'david-1'],
+        ['sand', ['🛡️ 🧔 🗡️'], 'Un géant, Goliath, faisait peur à tout le monde. Il était très, très grand !', 'david-2'],
+        ['sand', ['👦', '🪨 🪨 🪨 🪨 🪨'], 'David a dit : « Je n’ai pas peur, Elohîm est avec moi ! » Il a pris cinq pierres bien lisses.', 'david-3'],
         ['sand', ['👦 🪨 💨 🧔'], 'Avec sa fronde, il a lancé une seule pierre… Et le géant est tombé par terre !'],
-        ['sky', ['🎉 👦 🎉'], 'Tout le monde était content. David était petit, mais Elohîm l’a rendu fort.']
+        ['sky', ['🎉 👦 🎉'], 'Tout le monde était content. David était petit, mais Elohîm l’a rendu fort.', 'david-5']
       ],
       quiz: ['Qui était avec David pour l’aider ?', [['🙏', 'Elohîm', 1], ['🐑', 'Un mouton'], ['🧔', 'Le géant']]],
       lesson: 'Quand tu as peur, Elohîm est avec toi.' },
     { id: 'jonas', title: 'Jonas et le grand poisson', emoji: '🐋', ref: 'Jonas 1–3', color: '#1F8A9E',
       pages: [
-        ['sand', ['🧔', '🏙️'], 'Elohîm a dit à Jonas : « Va dans la ville de Ninive. » Mais Jonas ne voulait pas y aller.'],
-        ['storm', ['⛈️', '⛵', '🌊 🌊 🌊'], 'Il est parti en bateau, très loin. Une grosse tempête s’est levée !'],
+        ['sand', ['🧔', '🏙️'], 'Elohîm a dit à Jonas : « Va dans la ville de Ninive. » Mais Jonas ne voulait pas y aller.', 'jonas-1'],
+        ['storm', ['⛈️', '⛵', '🌊 🌊 🌊'], 'Il est parti en bateau, très loin. Une grosse tempête s’est levée !', 'jonas-2'],
         ['sea', ['🧔 💦', '🐋'], 'Jonas est tombé dans la mer, et un grand poisson l’a avalé. Glouf !'],
-        ['sea', ['🐋 🙏'], 'Dans le ventre du poisson, Jonas a prié : « Pardon, Elohîm ! » Après trois jours, le poisson l’a déposé sur la plage.'],
-        ['sky', ['🧔 🏙️ 💛'], 'Cette fois, Jonas a obéi. Il est allé à Ninive, et les gens ont écouté Elohîm.']
+        ['sea', ['🐋 🙏'], 'Dans le ventre du poisson, Jonas a prié : « Pardon, Elohîm ! » Après trois jours, le poisson l’a déposé sur la plage.', 'jonas-4'],
+        ['sky', ['🧔 🏙️ 💛'], 'Cette fois, Jonas a obéi. Il est allé à Ninive, et les gens ont écouté Elohîm.', 'jonas-5']
       ],
       quiz: ['Qui a avalé Jonas ?', [['🐋', 'Un grand poisson', 1], ['🦁', 'Un lion'], ['🐦', 'Un oiseau']]],
       lesson: 'C’est bien d’obéir à Elohîm. Il pardonne quand on dit pardon.' },
     { id: 'daniel', title: 'Daniel et les lions', emoji: '🦁', ref: 'Daniel 6', color: '#B7950B',
       pages: [
-        ['sand', ['🧔 🙏'], 'Daniel priait Elohîm trois fois par jour, devant sa fenêtre.'],
-        ['sand', ['👑 📜'], 'Des hommes jaloux ont fait une loi : « Interdit de prier Elohîm ! » Mais Daniel a continué à prier.'],
-        ['cave', ['🦁 🦁 🦁', '🧔'], 'Alors on l’a jeté dans une fosse pleine de lions affamés !'],
-        ['cave', ['👼', '🦁 🧔 🦁'], 'Mais Elohîm a envoyé un ange qui a fermé la gueule des lions. Toute la nuit, ils sont restés bien sages.'],
-        ['sky', ['👑 😃 🧔'], 'Le matin, le roi a vu que Daniel allait bien. Il a dit : « Le Dieu de Daniel est vraiment grand ! »']
+        ['sand', ['🧔 🙏'], 'Daniel priait Elohîm trois fois par jour, devant sa fenêtre.', 'daniel-1'],
+        ['sand', ['👑 📜'], 'Des hommes jaloux ont fait une loi : « Interdit de prier Elohîm ! » Mais Daniel a continué à prier.', 'daniel-2'],
+        ['cave', ['🦁 🦁 🦁', '🧔'], 'Alors on l’a jeté dans une fosse pleine de lions affamés !', 'daniel-3'],
+        ['cave', ['👼', '🦁 🧔 🦁'], 'Mais Elohîm a envoyé un ange qui a fermé la gueule des lions. Toute la nuit, ils sont restés bien sages.', 'daniel-4'],
+        ['sky', ['👑 😃 🧔'], 'Le matin, le roi a vu que Daniel allait bien. Il a dit : « Le Dieu de Daniel est vraiment grand ! »', 'daniel-5']
       ],
       quiz: ['Qui a fermé la gueule des lions ?', [['👼', 'Un ange', 1], ['👑', 'Le roi'], ['🐱', 'Un chat']]],
       lesson: 'Elohîm protège ceux qui lui font confiance.' },
     { id: 'noel', title: 'La naissance de Jésus', emoji: '⭐', ref: 'Luc 2', color: '#8E44AD',
       pages: [
-        ['sand', ['👩 🫏 🧔'], 'Marie et Joseph ont fait un long voyage jusqu’à Bethléem. Marie attendait un bébé.'],
-        ['night', ['🏠 🏠 🏠'], 'Mais il n’y avait plus de place pour dormir dans les maisons.'],
-        ['night', ['⭐', '🐄 👶 🐑'], 'Alors ils sont allés dans une étable. Et là, le petit Jésus est né ! Marie l’a couché dans une mangeoire.'],
-        ['night', ['👼 ✨', '🧑‍🌾 🐑 🐑'], 'Des anges sont venus dire aux bergers : « Bonne nouvelle ! Un Sauveur est né ! »'],
-        ['night', ['⭐', '🧑‍🌾 👶 🐑', '💛'], 'Les bergers ont couru voir le bébé. Ils étaient remplis de joie, et ils ont remercié Elohîm.']
+        ['sand', ['👩 🫏 🧔'], 'Marie et Joseph ont fait un long voyage jusqu’à Bethléem. Marie attendait un bébé.', 'noel-1'],
+        ['night', ['🏠 🏠 🏠'], 'Mais il n’y avait plus de place pour dormir dans les maisons.', 'noel-2'],
+        ['night', ['⭐', '🐄 🌾 🐑'], 'Alors ils sont allés dans une étable. Et là, le petit Jésus est né ! Marie l’a couché dans une mangeoire.'],
+        ['night', ['👼 ✨', '🧑‍🌾 🐑 🐑'], 'Des anges sont venus dire aux bergers : « Bonne nouvelle ! Un Sauveur est né ! »', 'noel-4'],
+        ['night', ['⭐', '🧑‍🌾 🐑', '💛'], 'Les bergers ont couru voir le bébé. Ils étaient remplis de joie, et ils ont remercié Elohîm.', 'noel-5']
       ],
       quiz: ['Où Marie a-t-elle couché le bébé Jésus ?', [['🌾', 'Dans une mangeoire', 1], ['🛏️', 'Dans un grand lit'], ['🚢', 'Dans un bateau']]],
       lesson: 'Jésus est le plus beau cadeau d’Elohîm.' },
     { id: 'tempete', title: 'Jésus calme la tempête', emoji: '🌊', ref: 'Marc 4:35-41', color: '#2471A3',
       pages: [
         ['sea', ['⛵', '🌊 🌊'], 'Un soir, Jésus et ses amis traversaient le lac en bateau. Jésus s’est endormi.'],
-        ['storm', ['⛈️ 💨', '⛵', '🌊 🌊 🌊'], 'Tout à coup, un grand vent a soufflé. Les vagues entraient dans le bateau !'],
-        ['storm', ['😱 😱', '⛵'], 'Ses amis avaient très peur : « Maître, réveille-toi ! Au secours ! »'],
-        ['storm', ['🙌', '⛵'], 'Jésus s’est levé. Il a dit au vent et aux vagues : « Silence ! Calme-toi ! »'],
-        ['sea', ['☀️', '⛵'], 'Et tout est devenu calme. Ses amis ont dit : « Même le vent lui obéit ! »']
+        ['storm', ['⛈️ 💨', '⛵', '🌊 🌊 🌊'], 'Tout à coup, un grand vent a soufflé. Les vagues entraient dans le bateau !', 'tempete-2'],
+        ['storm', ['😱 😱', '⛵'], 'Ses amis avaient très peur : « Maître, réveille-toi ! Au secours ! »', 'tempete-3'],
+        ['storm', ['💨 🤫', '⛵'], 'Jésus s’est levé. Il a dit au vent et aux vagues : « Silence ! Calme-toi ! »'],
+        ['sea', ['☀️', '⛵'], 'Et tout est devenu calme. Ses amis ont dit : « Même le vent lui obéit ! »', 'tempete-5']
       ],
       quiz: ['Qu’a dit Jésus à la tempête ?', [['🤫', 'Silence, calme-toi !', 1], ['💨', 'Souffle plus fort !'], ['😴', 'Bonne nuit !']]],
       lesson: 'Jésus est plus fort que tout ce qui nous fait peur.' },
-    { id: 'brebis', title: 'La brebis perdue', emoji: '🐑', ref: 'Luc 15:4-7', color: '#27AE60',
+    { id: 'samaritain', title: 'Le bon Samaritain', emoji: '🫏', ref: 'Luc 10:25-37', color: '#27AE60',
       pages: [
-        ['grass', ['🧑‍🌾', '🐑 🐑 🐑 🐑 🐑'], 'Un berger avait cent brebis. Il les connaissait toutes, et il les aimait.'],
-        ['grass', ['🐑 🐑 🐑 🐑', '❓'], 'Un soir, il les a comptées… quatre-vingt-dix-huit, quatre-vingt-dix-neuf… Oh ! Il en manque une !'],
-        ['night', ['⛰️ 🌵', '🐑'], 'La petite brebis s’était perdue, toute seule, loin dans les collines.'],
-        ['night', ['🧑‍🌾 🔦', '🐑'], 'Le berger l’a cherchée partout, partout… Et il l’a retrouvée !'],
-        ['sky', ['🧑‍🌾 🐑 💛', '🎉'], 'Il l’a portée sur ses épaules, tout joyeux. Jésus est comme ce berger : il t’aime et il prend soin de toi.']
+        ['sand', ['🧑 🛣️'], 'Jésus a raconté une histoire. Un homme marchait tout seul sur une longue route, dans le désert.', 'samaritain-1'],
+        ['sand', ['🤕'], 'Des voleurs l’ont attaqué. Ils ont pris ses affaires, et l’ont laissé blessé au bord du chemin.'],
+        ['sand', ['🚶 💨', '🤕'], 'Un homme important est passé… puis un autre. Ils l’ont vu, mais ils ne se sont pas arrêtés.', 'samaritain-3'],
+        ['sand', ['🫏 🧔', '🩹 💛'], 'Puis un Samaritain est arrivé avec son âne. Il a eu pitié ! Il a soigné ses blessures avec douceur.', 'samaritain-4'],
+        ['grass', ['🏠 🛏️', '💛'], 'Il l’a emmené dans une auberge, et il a payé pour qu’on s’occupe bien de lui.', 'samaritain-5']
       ],
-      quiz: ['Combien de brebis s’étaient perdues ?', [['🐑', 'Une seule', 1], ['🐑🐑🐑', 'Trois'], ['🐑🐑🐑🐑🐑', 'Cinq']]],
-      lesson: 'Pour Jésus, tu es précieux : il ne t’oublie jamais.' },
+      quiz: ['Qui s’est arrêté pour aider le blessé ?', [['🫏', 'Le Samaritain', 1], ['🚶', 'Personne'], ['🦁', 'Un lion']]],
+      lesson: 'Comme le bon Samaritain, j’aide ceux qui ont besoin de moi.' },
     { id: 'zachee', title: 'Zachée dans l’arbre', emoji: '🌳', ref: 'Luc 19:1-10', color: '#7D8F2A',
       pages: [
         ['sand', ['🧔 💰'], 'Zachée était riche, mais il n’était pas gentil : il prenait trop d’argent aux gens.'],
-        ['sand', ['👥 👥 👥', '🧔'], 'Un jour, Jésus est venu dans sa ville. Zachée voulait le voir, mais il était tout petit !'],
-        ['grass', ['🌳 🧔'], 'Alors il a grimpé dans un arbre. De là-haut, il voyait tout !'],
-        ['grass', ['🌳', '👋 🧔'], 'Jésus s’est arrêté sous l’arbre : « Zachée, descends vite ! Aujourd’hui, je viens chez toi. »'],
+        ['sand', ['👥 👥 👥', '🧔'], 'Un jour, Jésus est venu dans sa ville. Zachée voulait le voir, mais il était tout petit !', 'zachee-2'],
+        ['grass', ['🌳 🧔'], 'Alors il a grimpé dans un arbre. De là-haut, il voyait tout !', 'zachee-3'],
+        ['grass', ['🌳 🧔', '💬'], 'Jésus s’est arrêté sous l’arbre : « Zachée, descends vite ! Aujourd’hui, je viens chez toi. »'],
         ['sand', ['🧔 💰 👵 👦', '💛'], 'Zachée était si heureux qu’il a changé son cœur. Il a rendu l’argent, et même plus encore !']
       ],
       quiz: ['Où Zachée est-il monté pour voir Jésus ?', [['🌳', 'Dans un arbre', 1], ['🏠', 'Sur le toit'], ['🐫', 'Sur un chameau']]],
       lesson: 'Jésus aime tout le monde, et il nous aide à changer.' }
   ];
+
+  const CREDIT_SWEET = 'Sweet Publishing / FreeBibleimages.org, licence <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0</a>';
+  const CREDIT_CTA = 'CommonToAll.com / FreeBibleimages.org, domaine public (CC0)';
+  const cover = s => { const p = s.cover || (s.pages.find(p => p[3]) || [])[3]; return p ? `<img class="cover" src="img/histoires/${p}.jpg" alt="" loading="lazy" width="800" height="600">` : `<span class="be" aria-hidden="true">${s.emoji}</span>`; };
 
   function showStories() {
     clearScreen(); homeBtn.hidden = false;
@@ -1577,8 +1592,9 @@ h2.pick { font: 700 1.5rem var(--f-display); margin: 22px 0 12px; }
       <div class="game-head"><span class="game-emoji" aria-hidden="true">📖</span><div><p class="eyebrow">Écoute et regarde · ${n} / ${STORIES.length} lues</p><h2>Histoires de la Bible</h2></div></div>
       <div class="shelf">${STORIES.map((s, i) => `<button class="book" data-id="${s.id}" style="--c:${s.color};--d:${i * 40}ms">
         ${state.read[s.id] ? '<span class="bd" aria-label="histoire lue">✅</span>' : ''}
-        <span class="be" aria-hidden="true">${s.emoji}</span><span class="bt">${s.title}</span><span class="br">${s.ref}</span>
+        ${cover(s)}<span class="bt">${s.title}</span><span class="br">${s.ref}</span>
       </button>`).join('')}</div>
+      <p class="credit">Illustrations : ${CREDIT_SWEET}.</p>
     </section>`;
     $('#backHome').onclick = showHome;
     $$('.book').forEach(b => b.onclick = () => showStory(STORIES.find(s => s.id === b.dataset.id)));
@@ -1597,15 +1613,17 @@ h2.pick { font: 700 1.5rem var(--f-display); margin: 22px 0 12px; }
     const go = p => {
       page = p;
       if (page >= total) return quiz();
-      const [bg, art, text] = s.pages[page];
-      box.innerHTML = `<div class="scene bg-${bg}" role="img" aria-label="Image de l’histoire">${art.map(r => `<div class="srow">${r}</div>`).join('')}</div>
+      const [bg, art, text, img] = s.pages[page];
+      box.innerHTML = (img
+          ? `<div class="scene photo"><img src="img/histoires/${img}.jpg" alt="Illustration de l’histoire : ${s.title}" width="800" height="600"></div>`
+          : `<div class="scene bg-${bg}" role="img" aria-label="Image de l’histoire">${art.map(r => `<div class="srow">${r}</div>`).join('')}</div>`) + `
         <p class="stext" aria-live="polite">${text}</p>
         <div class="snav">
           <button class="btn" id="prev" ${page === 0 ? 'disabled' : ''} aria-label="Page précédente">◂</button>
           <div class="dots">${s.pages.map((_, k) => `<i class="${k < page ? 'done' : k === page ? 'now' : ''}"></i>`).join('')}</div>
           <button class="round-btn" id="again" aria-label="Relire la page">🔊</button>
           <button class="btn primary" id="next">${page === total - 1 ? 'Fin ▸' : 'Suite ▸'}</button>
-        </div>`;
+        </div>${img ? `<p class="credit">Illustration : ${CREDIT_SWEET}</p>` : ''}`;
       lastSpeak = text; say(text); sfx.pop();
       $('#prev').onclick = () => go(page - 1);
       $('#next').onclick = () => go(page + 1);
@@ -1685,12 +1703,11 @@ h2.pick { font: 700 1.5rem var(--f-display); margin: 22px 0 12px; }
         <ellipse class="r" cx="190" cy="272" rx="120" ry="70"/><path class="ln" d="M90 292 Q190 332 290 287"/>
         <circle class="r" cx="120" cy="252" r="14"/><circle class="ink" cx="123" cy="252" r="6"/><path class="ln" d="M76 286 Q94 297 110 286"/>
         <circle class="r" cx="62" cy="362" r="10"/><circle class="r" cx="86" cy="334" r="7"/><circle class="r" cx="335" cy="368" r="12"/>` },
-    { id: 'creche', title: 'Jésus est né', hint: 'L’étoile de Bethléem',
+    { id: 'etoile', title: 'L’étoile de Bethléem', hint: 'La nuit de Noël',
       svg: () => sky + `<polygon class="r" points="${starPts(305, 72, 42, 18)}"/><polygon class="r" points="${starPts(60, 62, 14, 6)}"/><polygon class="r" points="${starPts(135, 40, 10, 4)}"/><polygon class="r" points="${starPts(370, 170, 11, 4.5)}"/>
         <path class="r" d="M0 312 Q120 262 220 302 T400 292 L400 400 L0 400 Z"/>
         <rect class="r" x="90" y="200" width="200" height="132"/><polygon class="r" points="68,206 190,128 312,206"/><rect class="r" x="146" y="238" width="88" height="94"/>
-        <ellipse class="r" cx="195" cy="296" rx="28" ry="14"/><circle class="r" cx="168" cy="290" r="12"/>
-        <polygon class="r" points="158,300 222,300 213,326 167,326"/>` },
+        <polygon class="r" points="158,300 222,300 213,326 167,326"/><path class="ln" d="M162 300 L172 288 M180 300 L186 286 M196 300 L198 285 M212 300 L208 287 M220 300 L224 290"/>` },
     { id: 'coeur', title: 'Elohîm m’aime', hint: 'Un cœur plein d’amour',
       svg: () => sky + `<path class="r" d="${heartP(200, 200, 1)}"/><path class="r" d="${heartP(200, 196, 0.45)}"/>
         <path class="r" d="${heartP(62, 70, 0.26)}"/><path class="r" d="${heartP(342, 78, 0.22)}"/>
@@ -1721,11 +1738,16 @@ h2.pick { font: 700 1.5rem var(--f-display); margin: 22px 0 12px; }
     stage.innerHTML = `<section style="--c:#E84393">
       <button class="back" id="backHome">◂ Accueil</button>
       <div class="game-head"><span class="game-emoji" aria-hidden="true">🎨</span><div><p class="eyebrow">Choisis une couleur, touche le dessin</p><h2>Coloriages</h2></div></div>
+      <h3 class="shelf-h">Grands dessins de la Bible</h3>
+      <div class="shelf">${LINEART.map((d, i) => `<button class="book" data-line="${d.id}" style="--d:${i * 40}ms">${state.colors[d.id] && Object.keys(state.colors[d.id]).length ? '<span class="bd" aria-label="commencé">🖍️</span>' : ''}<img class="line" src="img/coloriages/${d.id}.png" alt="" loading="lazy" width="1024" height="768"><span class="bt">${d.title}</span><span class="br">${d.hint}</span></button>`).join('')}</div>
+      <h3 class="shelf-h">Dessins pour les plus petits</h3>
       <div class="shelf">${DRAWINGS.map((d, i) => `<button class="book" data-id="${d.id}" style="--d:${i * 40}ms">${drawSVG(d)}<span class="bt">${d.title}</span><span class="br">${d.hint}</span></button>`).join('')}</div>
+      <p class="credit">Grands dessins : ${CREDIT_CTA}.</p>
     </section>`;
-    $$('.book').forEach(b => paint($('svg', b), state.colors[b.dataset.id]));
+    $$('.book[data-id]').forEach(b => paint($('svg', b), state.colors[b.dataset.id]));
     $('#backHome').onclick = showHome;
-    $$('.book').forEach(b => b.onclick = () => showColoring(DRAWINGS.find(d => d.id === b.dataset.id)));
+    $$('.book[data-id]').forEach(b => b.onclick = () => showColoring(DRAWINGS.find(d => d.id === b.dataset.id)));
+    $$('.book[data-line]').forEach(b => b.onclick = () => showLineColoring(LINEART.find(d => d.id === b.dataset.line)));
     say('Coloriages ! Choisis un dessin à colorier.');
   }
 
@@ -1780,6 +1802,126 @@ h2.pick { font: 700 1.5rem var(--f-display); margin: 22px 0 12px; }
     say(`${d.title}. Choisis une couleur, puis touche le dessin pour le colorier !`);
   }
 
+  /* Grands coloriages : dessins au trait (PNG noir et blanc). On touche une zone : elle se remplit (pot de peinture). */
+  const LINEART = [
+    { id: 'c-david', title: 'David et ses pierres', hint: 'Le jeune berger courageux' },
+    { id: 'c-berger', title: 'Le petit berger', hint: 'Elohîm prend soin de moi' },
+    { id: 'c-buisson', title: 'Moïse et le buisson', hint: 'Le buisson qui brûle' },
+    { id: 'c-mer', title: 'Moïse et son peuple', hint: 'En route vers la mer Rouge' },
+    { id: 'c-jacob', title: 'Jacob en voyage', hint: 'Elohîm est avec moi partout' }
+  ];
+
+  function showLineColoring(d) {
+    clearScreen(); homeBtn.hidden = false;
+    let cur = PALETTE[0];
+    const undo = [];
+    stage.innerHTML = `<section style="--c:#E84393">
+      <button class="back" id="backList">◂ Tous les coloriages</button>
+      <div class="game-head"><span class="game-emoji" aria-hidden="true">🖍️</span><div><p class="eyebrow">Coloriage · ${d.hint}</p><h2>${d.title}</h2></div></div>
+      <div class="color-wrap">
+        <div class="canvas wide"><canvas id="cv" width="1024" height="768" role="img" aria-label="Dessin à colorier : ${d.title}"></canvas></div>
+        <div>
+          <p class="now-color" id="nowColor"></p>
+          <div class="swatches">${PALETTE.map(([n, c], i) => `<button class="sw" data-i="${i}" style="--sc:${c}" aria-label="${n}" aria-pressed="false">${n === 'Gomme' ? '🧽' : ''}</button>`).join('')}</div>
+          <div class="ctools">
+            <button class="btn" id="undoBtn">↩️ Annuler</button>
+            <button class="btn" id="clearBtn">🧹 Tout effacer</button>
+            <button class="btn primary" id="saveBtn">💾 Garder l’image</button>
+          </div>
+          <p class="credit">Dessin : ${CREDIT_CTA}.</p>
+        </div>
+      </div>
+    </section>`;
+    $('#backList').onclick = showColorings;
+    const cv = $('#cv'), ctx = cv.getContext('2d', { willReadFrequently: true });
+    const W = 1024, H = 768, cols = Object.assign({}, state.colors[d.id] || {});
+    let lab = null, out = null, sizes = null, total = 0;
+    const hex = c => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+    const render = () => {
+      const p = out.data, rgb = {};
+      for (const k in cols) rgb[k] = hex(cols[k]);
+      for (let i = 0, j = 0; i < lab.length; i++, j += 4) {
+        const L = lab[i];
+        if (L === 0) { p[j] = 0x22; p[j + 1] = 0x32; p[j + 2] = 0x5A; }
+        else { const c = rgb[L]; if (c) { p[j] = c[0]; p[j + 1] = c[1]; p[j + 2] = c[2]; } else { p[j] = p[j + 1] = p[j + 2] = 255; } }
+        p[j + 3] = 255;
+      }
+      ctx.putImageData(out, 0, 0);
+    };
+    const img = new Image();
+    img.onload = () => {
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.drawImage(img, 0, 0, W, H);
+      const px = ctx.getImageData(0, 0, W, H).data;
+      // Étiquette chaque zone blanche fermée (0 = trait noir).
+      lab = new Int32Array(W * H).fill(-1); sizes = [0];
+      for (let i = 0; i < W * H; i++) if (px[i * 4] < 128) lab[i] = 0;
+      const stack = new Int32Array(W * H);
+      let n = 0;
+      for (let s = 0; s < W * H; s++) {
+        if (lab[s] !== -1) continue;
+        n++; let top = 0, size = 0; stack[top++] = s; lab[s] = n;
+        while (top) {
+          const i = stack[--top], x = i % W; size++;
+          if (x > 0 && lab[i - 1] === -1) { lab[i - 1] = n; stack[top++] = i - 1; }
+          if (x < W - 1 && lab[i + 1] === -1) { lab[i + 1] = n; stack[top++] = i + 1; }
+          if (i >= W && lab[i - W] === -1) { lab[i - W] = n; stack[top++] = i - W; }
+          if (i < W * (H - 1) && lab[i + W] === -1) { lab[i + W] = n; stack[top++] = i + W; }
+        }
+        sizes[n] = size; if (size > 300) total += size;
+      }
+      out = ctx.createImageData(W, H); render();
+    };
+    img.src = `img/coloriages/${d.id}.png`;
+    const setCur = i => {
+      cur = PALETTE[i];
+      $$('.sw').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.i === i)));
+      $('#nowColor').innerHTML = `<i style="--sc:${cur[1]}"></i> ${cur[0] === 'Gomme' ? 'La gomme' : cur[0]}`;
+    };
+    setCur(0);
+    const store = () => { state.colors[d.id] = cols; save(); };
+    const done = () => { let a = 0; for (const k in cols) if (sizes[k] > 300 && cols[k] !== '#FFFFFF') a += sizes[k]; return a >= total * 0.8; };
+    // Trouve la zone sous le doigt (ou la plus proche si on touche un trait).
+    const zoneAt = (x, y) => {
+      for (let r = 0; r <= 10; r += 2) for (let dy = -r; dy <= r; dy += 2) for (let dx = -r; dx <= r; dx += 2) {
+        const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= W || Y >= H) continue;
+        const L = lab[Y * W + X]; if (L > 0) return L;
+      }
+      return 0;
+    };
+    cv.addEventListener('click', e => {
+      if (!lab) return;
+      const r = cv.getBoundingClientRect();
+      const L = zoneAt(Math.floor((e.clientX - r.left) * W / r.width), Math.floor((e.clientY - r.top) * H / r.height));
+      if (!L) return;
+      const before = cols[L] || '#FFFFFF';
+      if (before === cur[1]) return;
+      const wasDone = done();
+      undo.push([L, before]);
+      if (cur[1] === '#FFFFFF') delete cols[L]; else cols[L] = cur[1];
+      render(); store(); sfx.pop();
+      if (!wasDone && done()) later(() => { sfx.win(); burst(); say('Magnifique ! Ton dessin est tout en couleurs !'); }, 300);
+    });
+    $$('.sw').forEach(b => b.onclick = () => { setCur(+b.dataset.i); sfx.pop(); say(cur[0] === 'Gomme' ? 'La gomme' : cur[0]); });
+    $('#undoBtn').onclick = () => {
+      const u = undo.pop(); if (!u) return say('Il n’y a rien à annuler.');
+      if (u[1] === '#FFFFFF') delete cols[u[0]]; else cols[u[0]] = u[1];
+      render(); store(); sfx.pop();
+    };
+    const cb = $('#clearBtn');
+    cb.onclick = () => {
+      if (!cb.dataset.sure) { cb.dataset.sure = '1'; cb.textContent = 'Sûr ? Touche encore'; return; }
+      for (const k in cols) delete cols[k]; undo.length = 0; render(); store();
+      cb.dataset.sure = ''; cb.textContent = '🧹 Tout effacer'; say('Tout est effacé. On recommence !');
+    };
+    $('#saveBtn').onclick = () => cv.toBlob(b => {
+      if (!b) return;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'coloriage-' + d.id.slice(2) + '.png';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      say('Ton image est enregistrée !');
+    }, 'image/png');
+    say(`${d.title}. Choisis une couleur, puis touche une partie du dessin pour la colorier !`);
+  }
+
   function saveImage(svg, name) {
     const clone = svg.cloneNode(true); clone.setAttribute('width', '1000'); clone.setAttribute('height', '1000');
     const img = new Image();
@@ -1807,7 +1949,7 @@ h2.pick { font: 700 1.5rem var(--f-display); margin: 22px 0 12px; }
     if (h === 'histoires') return showStories();
     if ((m = h.match(/^histoire-([a-z]+)(?:-(\d))?$/))) { const s = STORIES.find(x => x.id === m[1]); if (s) return showStory(s, m[2] ? +m[2] - 1 : 0); }
     if (h === 'coloriages') return showColorings();
-    if ((m = h.match(/^coloriage-([a-z]+)$/))) { const d = DRAWINGS.find(x => x.id === m[1]); if (d) return showColoring(d); }
+    if ((m = h.match(/^coloriage-([a-z]+)$/))) { const d = DRAWINGS.find(x => x.id === m[1]); if (d) return showColoring(d); const l = LINEART.find(x => x.id === 'c-' + m[1]); if (l) return showLineColoring(l); }
     if (h === 'prieres') return showPrayers();
     if (h === 'diplome') return showDiploma();
     showHome();
