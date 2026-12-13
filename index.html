@@ -497,7 +497,8 @@ h2.pick { font: 700 1.5rem var(--f-display); margin: 22px 0 12px; }
   if (hasTTS) { loadVoices(); try { speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {} setTimeout(loadVoices, 600); }
   const isNatural = v => v && (/natural|neural|online|google|premium|enhanced|network/i.test(v.name));
   function clean(t) {
-    return t.replace(/\(le\)/g, '').replace(/[«»"]/g, '').replace(/…/g, ', ').replace(/\s+-\s+/g, ', ')
+    // Prononciation : « Elohîm » se dit d'un seul mot, É-lo-hime (le î gêne les voix de synthèse).
+    return t.replace(/[EÉ]loh[iî]m/gi, 'Élohime').replace(/\(le\)/g, '').replace(/[«»"]/g, '').replace(/…/g, ', ').replace(/\s+-\s+/g, ', ')
       .replace(/(\d+):(\d+)/g, '$1, verset $2').replace(/\s+/g, ' ').trim();
   }
   function say(t) {
