@@ -478,8 +478,9 @@ h2.pick { font: 700 1.5rem var(--f-display); margin: 22px 0 12px; }
   function voiceScore(v) {
     const n = v.name || '';
     let s = 0;
-    if (/natural|neural|online|premium|enhanced/i.test(n)) s += 60;
+    if (/natural|neural|online|premium|enhanced|network/i.test(n)) s += 60;
     if (/google/i.test(n)) s += 35;
+    if (/-x-[a-z]{3}-network/i.test(n)) s += 10;   // Android : voix Google en ligne, plus naturelles
     if (/denise|eloise|vivienne|brigitte|coralie|jacqueline|yvette|celeste|amélie|amelie|audrey|aurélie|aurelie|marie|léa|lea|chantal|sylvie/i.test(n)) s += 15;
     if (/hortense|julie|paul|thomas|nicolas|daniel/i.test(n) && !/natural|online/i.test(n)) s -= 10;
     if (/^fr[-_]FR/i.test(v.lang)) s += 6; else if (/^fr[-_]CA/i.test(v.lang)) s += 3;
@@ -494,7 +495,7 @@ h2.pick { font: 700 1.5rem var(--f-display); margin: 22px 0 12px; }
     } catch (e) {}
   }
   if (hasTTS) { loadVoices(); try { speechSynthesis.onvoiceschanged = loadVoices; } catch (e) {} setTimeout(loadVoices, 600); }
-  const isNatural = v => v && (/natural|neural|online|google|premium|enhanced/i.test(v.name));
+  const isNatural = v => v && (/natural|neural|online|google|premium|enhanced|network/i.test(v.name));
   function clean(t) {
     return t.replace(/\(le\)/g, '').replace(/[«»"]/g, '').replace(/…/g, ', ').replace(/\s+-\s+/g, ', ')
       .replace(/(\d+):(\d+)/g, '$1, verset $2').replace(/\s+/g, ' ').trim();
@@ -503,18 +504,21 @@ h2.pick { font: 700 1.5rem var(--f-display); margin: 22px 0 12px; }
     if (!state.sound || !t || !hasTTS) return;
     try {
       speechSynthesis.cancel();
-      // Phrases courtes une par une : la voix reste fluide et ne coupe pas en plein milieu.
-      const parts = clean(t).match(/[^.!?]+[.!?]*/g) || [t];
+      // Phrases entières regroupées (jusqu'à ~220 lettres) : l'intonation continue d'une phrase à l'autre,
+      // sans les coupures qui donnent l'effet "robot". Les longs textes restent découpés pour ne pas être coupés net.
+      const sentences = clean(t).match(/[^.!?]+[.!?]*/g) || [t];
+      const parts = [];
+      sentences.forEach(s => { s = s.trim(); if (!s) return; const last = parts[parts.length - 1]; if (last && (last + ' ' + s).length <= 220) parts[parts.length - 1] = last + ' ' + s; else parts.push(s); });
       const nat = isNatural(voice);
       parts.forEach(p => {
-        p = p.trim(); if (!p) return;
         const u = new SpeechSynthesisUtterance(p);
         u.lang = voice ? voice.lang : 'fr-FR'; if (voice) u.voice = voice;
-        u.rate = nat ? 0.92 : 0.85;   // calme, sans traîner
-        u.pitch = nat ? 1.0 : 1.05;   // hauteur naturelle : moins "robot"
-        u.volume = 0.95;
+        u.rate = nat ? 0.95 : 0.98;   // débit naturel : trop lent, une voix d'appareil sonne plus mécanique
+        u.pitch = 1.0;                // hauteur d'origine de la voix : la modifier la rend artificielle
+        u.volume = 1;
         speechSynthesis.speak(u);
       });
+      if (speechSynthesis.paused) speechSynthesis.resume();
     } catch (e) {}
   }
   function fillVoiceSelect(sel) {
@@ -1368,7 +1372,8 @@ h2.pick { font: 700 1.5rem var(--f-display); margin: 22px 0 12px; }
           <select id="voiceSel"></select>
           <button class="btn" id="testVoice">Essayer</button>
         </div>
-        <p>Les voix marquées ✨ sont les plus douces et naturelles. Avec Microsoft Edge, choisissez par exemple « Denise » ou « Vivienne » ; avec Chrome, « Google français ».</p>
+        <p>Les voix marquées ✨ sont les plus douces et naturelles. Avec Microsoft Edge, choisissez « Denise » ou « Vivienne » ; avec Chrome, « Google français ».</p>
+        <p><b>Voix trop robotique sur téléphone Android ?</b> Ouvrez Paramètres › Système › Langue › Synthèse vocale (ou « Sortie de la synthèse vocale »), choisissez <b>Services vocaux Google</b>, puis dans ⚙️ › Installer les données vocales › Français, téléchargez une voix « haute qualité ». Sur iPhone : Réglages › Accessibilité › Contenu énoncé › Voix › Français, prenez une voix « améliorée ».</p>
         <p><a href="privacy.html">Politique de confidentialité</a> : aucune donnée personnelle n'est collectée.</p>
       </div>
     </section>`;

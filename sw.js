@@ -1,5 +1,5 @@
 // Garde le jeu en mémoire sur l'appareil pour qu'il marche sans internet.
-const CACHE = 'elohim-maime-v4';
+const CACHE = 'elohim-maime-v5';
 const FILES = ['./', 'index.html', 'privacy.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 
